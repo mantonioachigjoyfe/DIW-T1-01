@@ -1,0 +1,79 @@
+[
+    {
+    "id": 1,
+    "marca": "Toyota",
+    "modelo": "Corolla GR Sport",
+    "precio": 26500,
+    "anio": 2024,
+    "combustible": "Híbrido",
+    "kilometros": 12000,
+    "imagen": "images/corolla.jpg",
+    "destacado": true
+    },
+    {
+    "id": 2,
+    "marca": "BMW",
+    "modelo": "Serie 3 320d",
+    "precio": 38900,
+    "anio": 2023,
+    "combustible": "Diésel",
+    "kilometros": 28500,
+    "imagen": "images/bmw-serie3.jpg",
+    "destacado": false
+    },
+    {
+    "id": 3,
+    "marca": "Toyota",
+    "modelo": "Corolla GR Sport",
+    "precio": 26500,
+    "anio": 2024,
+    "combustible": "Híbrido",
+    "kilometros": 12000,
+    "imagen": "images/corolla.jpg",
+    "destacado": true
+    },
+    {
+    "id": 2,
+    "marca": "BMW",
+    "modelo": "Serie 3 320d",
+    "precio": 38900,
+    "anio": 2023,
+    "combustible": "Diésel",
+    "kilometros": 28500,
+    "imagen": "images/bmw-serie3.jpg",
+    "destacado": false
+    },
+    {
+    "id": 5,
+    "marca": "Toyota",
+    "modelo": "Corolla GR Sport",
+    "precio": 26500,
+    "anio": 2024,
+    "combustible": "Híbrido",
+    "kilometros": 12000,
+    "imagen": "images/corolla.jpg",
+    "destacado": true
+    },
+    {
+    "id": 2,
+    "marca": "BMW",
+    "modelo": "Serie 3 320d",
+    "precio": 38900,
+    "anio": 2023,
+    "combustible": "Diésel",
+    "kilometros": 28500,
+    "imagen": "images/bmw-serie3.jpg",
+    "destacado": false
+    },
+    {
+    "id": 7,
+    "marca": "Toyota",
+    "modelo": "Corolla GR Sport",
+    "precio": 26500,
+    "anio": 2024,
+    "combustible": "Híbrido",
+    "kilometros": 12000,
+    "imagen": "images/corolla.jpg",
+    "destacado": true
+    }
+]

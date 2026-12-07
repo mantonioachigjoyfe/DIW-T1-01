@@ -1,1 +1,81 @@
-<p>catalogo works!</p>
+<section class="catalogo" aria-labelledby="catalogo-titulo">
+  <div class="catalogo__container">
+    <header class="catalogo__cabecera">
+      <h1 id="catalogo-titulo" class="catalogo__titulo">Catálogo de Vehículos</h1>
+      <p class="catalogo__subtitulo">
+        Filtra nuestra flota disponible por marca, modelo, motorización o carrocería.
+      </p>
+    </header>
+
+    <form class="filtros" aria-label="Filtros de búsqueda de vehículos" (submit)="$event.preventDefault()">
+      <div class="filtros__grupo">
+        <label for="filtro-texto" class="filtros__label">Buscar marca o modelo</label>
+        <input
+          id="filtro-texto"
+          type="search"
+          class="filtros__control"
+          placeholder="Ej. Audi, BMW, Taycan..."
+          [value]="vehiculosService.filtroTexto()"
+          (input)="actualizarBusqueda($event)" />
+      </div>
+
+      <div class="filtros__grupo">
+        <label for="filtro-combustible" class="filtros__label">Combustible</label>
+        <select
+          id="filtro-combustible"
+          class="filtros__control"
+          [value]="vehiculosService.filtroCombustible()"
+          (change)="actualizarCombustible($event)">
+          @for (tipo of combustibles; track tipo) {
+            <option [value]="tipo">{{ tipo }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filtros__grupo">
+        <label for="filtro-categoria" class="filtros__label">Categoría</label>
+        <select
+          id="filtro-categoria"
+          class="filtros__control"
+          [value]="vehiculosService.filtroCategoria()"
+          (change)="actualizarCategoria($event)">
+          @for (cat of categorias; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filtros__acciones">
+        <button
+          type="button"
+          class="filtros__boton"
+          (click)="vehiculosService.limpiarFiltros()">
+          Limpiar filtros
+        </button>
+      </div>
+    </form>
+
+    <p class="catalogo__contador" aria-live="polite">
+      Mostrando <strong>{{ vehiculosService.vehiculosFiltrados().length }}</strong> vehículos
+    </p>
+
+    @if (vehiculosService.cargando()) {
+      <p class="catalogo__estado">Cargando catálogo...</p>
+    } @else if (vehiculosService.error()) {
+      <p class="catalogo__estado" role="alert">{{ vehiculosService.error() }}</p>
+    } @else if (vehiculosService.vehiculosFiltrados().length === 0) {
+      <div class="catalogo__vacio">
+        <p class="catalogo__vacio-texto">No hay vehículos que coincidan con los filtros seleccionados.</p>
+        <button type="button" class="filtros__boton" (click)="vehiculosService.limpiarFiltros()">
+          Restablecer búsqueda
+        </button>
+      </div>
+    } @else {
+      <div class="catalogo__grid">
+        @for (coche of vehiculosService.vehiculosFiltrados(); track coche.id) {
+          <app-tarjeta-vehiculo [vehiculo]="coche" />
+        }
+      </div>
+    }
+  </div>
+</section>

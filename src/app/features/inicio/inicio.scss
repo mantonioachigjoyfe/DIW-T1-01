@@ -1,0 +1,147 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  background: linear-gradient(135deg, $color-secundario 0%, #242832 100%);
+  color: $color-texto-inverso;
+  padding: $espaciado-lg $espaciado-sm;
+  border-bottom: 4px solid $color-primario;
+
+  @include tablet {
+    padding: $espaciado-xl $espaciado-md;
+  }
+
+  &__container {
+    max-width: $bp-desktop;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-md;
+
+    @include desktop {
+      padding: $espaciado-md $espaciado-lg;
+    }
+  }
+
+  &__subtitulo {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: $color-acento;
+  }
+
+  &__titulo {
+    font-size: $font-size-xl;
+    max-width: 18ch;
+
+    @include tablet {
+      font-size: $font-size-xxl;
+    }
+  }
+
+  &__descripcion {
+    font-size: $font-size-base;
+    color: rgba($color-texto-inverso, 0.8);
+    max-width: 55ch;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espaciado-sm;
+    margin-top: $espaciado-xs;
+  }
+
+  &__boton {
+    padding: 0.75rem 1.5rem;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    border-radius: $radio-borde-sm;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &--primario {
+      background-color: $color-primario;
+      color: $color-texto-inverso;
+
+      &:hover {
+        background-color: $color-primario-dark;
+      }
+    }
+
+    &--secundario {
+      border: 1px solid rgba($color-texto-inverso, 0.35);
+      color: $color-texto-inverso;
+
+      &:hover {
+        border-color: $color-texto-inverso;
+        background-color: rgba($color-texto-inverso, 0.08);
+      }
+    }
+  }
+}
+
+.destacados {
+  padding: $espaciado-lg $espaciado-sm;
+
+  @include tablet {
+    padding: $espaciado-xl $espaciado-md;
+  }
+
+  &__container {
+    max-width: $bp-desktop;
+    margin: 0 auto;
+
+    @include desktop {
+      padding: 0 $espaciado-lg;
+    }
+  }
+
+  &__cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-xs;
+    margin-bottom: $espaciado-lg;
+
+    @include tablet {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+  }
+
+  &__titulo {
+    font-size: $font-size-xl;
+    color: $color-texto-principal;
+  }
+
+  &__enlace {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-primario;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espaciado-md;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__estado {
+    padding: $espaciado-lg;
+    text-align: center;
+    color: $color-texto-secundario;
+  }
+}

@@ -1,1 +1,66 @@
-<p>guia-estilo works!</p>
+<section class="guia" aria-labelledby="guia-titulo">
+  <div class="guia__container">
+    <header class="guia__cabecera">
+      <h1 id="guia-titulo" class="guia__titulo">Guía de Estilo &amp; Sistema de Diseño</h1>
+      <p class="guia__subtitulo">
+        Tokens SCSS, paleta de alto contraste WCAG, tipografías y componentes base de AutoElite.
+      </p>
+    </header>
+
+    <section class="guia__bloque" aria-labelledby="guia-colores">
+      <h2 id="guia-colores" class="guia__seccion-titulo">1. Paleta de Colores</h2>
+      <div class="paleta">
+        <article class="muestra">
+          <div class="muestra__color muestra__color--primario"></div>
+          <p class="muestra__nombre">$color-primario</p>
+          <p class="muestra__hex">#9E1B24</p>
+        </article>
+        <article class="muestra">
+          <div class="muestra__color muestra__color--primario-dark"></div>
+          <p class="muestra__nombre">$color-primario-dark</p>
+          <p class="muestra__hex">#751219</p>
+        </article>
+        <article class="muestra">
+          <div class="muestra__color muestra__color--secundario"></div>
+          <p class="muestra__nombre">$color-secundario</p>
+          <p class="muestra__hex">#16181D</p>
+        </article>
+        <article class="muestra">
+          <div class="muestra__color muestra__color--fondo"></div>
+          <p class="muestra__nombre">$color-fondo</p>
+          <p class="muestra__hex">#FAFAFA</p>
+        </article>
+        <article class="muestra">
+          <div class="muestra__color muestra__color--superficie"></div>
+          <p class="muestra__nombre">$color-superficie</p>
+          <p class="muestra__hex">#FFFFFF</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="guia__bloque" aria-labelledby="guia-tipografia">
+      <h2 id="guia-tipografia" class="guia__seccion-titulo">2. Escala Tipográfica</h2>
+      <div class="tipografia">
+        <p class="tipografia__ejemplo tipografia__ejemplo--xxl">Titular XXL — Plus Jakarta Sans (2.5rem)</p>
+        <p class="tipografia__ejemplo tipografia__ejemplo--xl">Titular XL — Plus Jakarta Sans (1.75rem)</p>
+        <p class="tipografia__ejemplo tipografia__ejemplo--lg">Subtítulo LG — Plus Jakarta Sans (1.25rem)</p>
+        <p class="tipografia__ejemplo tipografia__ejemplo--base">
+          Cuerpo Base — Inter (1rem). Diseño limpio, contraste superior a 7:1 y lectura cómoda en cualquier dispositivo.
+        </p>
+        <p class="tipografia__ejemplo tipografia__ejemplo--sm">Metadatos SM — Inter (0.875rem)</p>
+      </div>
+    </section>
+
+    <section class="guia__bloque" aria-labelledby="guia-componentes">
+      <h2 id="guia-componentes" class="guia__seccion-titulo">3. Elementos Interactivos y Foco WCAG</h2>
+      <div class="controles">
+        <button type="button" class="controles__btn controles__btn--primario">Botón Primario</button>
+        <button type="button" class="controles__btn controles__btn--secundario">Botón Secundario</button>
+        <div class="controles__campo">
+          <label for="demo-input" class="controles__label">Campo de formulario accesible</label>
+          <input id="demo-input" type="text" class="controles__input" placeholder="Pulsa Tab para ver :focus-visible" />
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

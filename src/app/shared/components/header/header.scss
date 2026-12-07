@@ -1,0 +1,77 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  background-color: $color-superficie;
+  border-bottom: 1px solid $color-borde;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $espaciado-xs;
+    padding: $espaciado-sm;
+    margin: 0 auto;
+    max-width: $bp-desktop;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: $espaciado-sm $espaciado-md;
+    }
+
+    @include desktop {
+      padding: $espaciado-md $espaciado-lg;
+    }
+  }
+
+  &__logo {
+    font-family: $fuente-titulos;
+    font-size: $font-size-lg;
+    font-weight: 700;
+    color: $color-texto-principal;
+    letter-spacing: -0.5px;
+  }
+
+  &__logo-accent {
+    color: $color-primario;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: $espaciado-sm;
+
+    @include tablet {
+      gap: $espaciado-md;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    padding: $espaciado-xs $espaciado-sm;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-texto-principal;
+    border-radius: $radio-borde-sm;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      color: $color-primario;
+      background-color: rgba($color-primario, 0.06);
+    }
+
+    &--active {
+      color: $color-texto-inverso;
+      background-color: $color-primario;
+
+      &:hover {
+        color: $color-texto-inverso;
+        background-color: $color-primario-dark;
+      }
+    }
+  }
+}

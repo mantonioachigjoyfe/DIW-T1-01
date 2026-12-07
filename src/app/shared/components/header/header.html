@@ -1,1 +1,37 @@
-<p>header works!</p>
+<header class="header">
+  <div class="header__container">
+    <a routerLink="/" class="header__logo" aria-label="Ir a la página de inicio de AutoElite">
+      Auto<span class="header__logo-accent">Elite</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="header__list">
+        <li class="header__item">
+          <a
+            routerLink="/"
+            routerLinkActive="header__link--active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="header__link">
+            Inicio
+          </a>
+        </li>
+        <li class="header__item">
+          <a
+            routerLink="/catalogo"
+            routerLinkActive="header__link--active"
+            class="header__link">
+            Catálogo
+          </a>
+        </li>
+        <li class="header__item">
+          <a
+            routerLink="/guia-estilo"
+            routerLinkActive="header__link--active"
+            class="header__link">
+            Guía de Estilo
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

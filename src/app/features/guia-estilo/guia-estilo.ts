@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-guia-estilo',
-  styleUrl: './guia-estilo.scss',
+  imports: [],
   templateUrl: './guia-estilo.html',
+  styleUrl: './guia-estilo.scss',
 })
 export class GuiaEstilo {}

@@ -1,0 +1,194 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.guia {
+  padding: $espaciado-lg $espaciado-sm;
+
+  @include tablet {
+    padding: $espaciado-xl $espaciado-md;
+  }
+
+  &__container {
+    max-width: $bp-desktop;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-xl;
+
+    @include desktop {
+      padding: 0 $espaciado-lg;
+    }
+  }
+
+  &__titulo {
+    font-size: $font-size-xl;
+    margin-bottom: $espaciado-xs;
+
+    @include tablet {
+      font-size: $font-size-xxl;
+    }
+  }
+
+  &__subtitulo {
+    color: $color-texto-secundario;
+  }
+
+  &__bloque {
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde-md;
+    padding: $espaciado-md;
+    box-shadow: $sombra-suave;
+
+    @include tablet {
+      padding: $espaciado-lg;
+    }
+  }
+
+  &__seccion-titulo {
+    font-size: $font-size-lg;
+    color: $color-primario;
+    padding-bottom: $espaciado-sm;
+    margin-bottom: $espaciado-md;
+    border-bottom: 1px solid $color-borde;
+  }
+}
+
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $espaciado-sm;
+
+  @include tablet {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.muestra {
+  border: 1px solid $color-borde;
+  border-radius: $radio-borde-sm;
+  overflow: hidden;
+
+  &__color {
+    height: 72px;
+
+    &--primario { background-color: $color-primario; }
+    &--primario-dark { background-color: $color-primario-dark; }
+    &--secundario { background-color: $color-secundario; }
+    &--fondo { background-color: $color-fondo; }
+    &--superficie { background-color: $color-superficie; }
+  }
+
+  &__nombre {
+    padding: $espaciado-xs $espaciado-xs 0;
+    font-size: $font-size-xs;
+    font-weight: 600;
+  }
+
+  &__hex {
+    padding: 0 $espaciado-xs $espaciado-xs;
+    font-size: $font-size-xs;
+    color: $color-texto-secundario;
+  }
+}
+
+.tipografia {
+  display: flex;
+  flex-direction: column;
+  gap: $espaciado-sm;
+
+  &__ejemplo {
+    &--xxl {
+      font-family: $fuente-titulos;
+      font-size: $font-size-xxl;
+      font-weight: 700;
+    }
+
+    &--xl {
+      font-family: $fuente-titulos;
+      font-size: $font-size-xl;
+      font-weight: 700;
+    }
+
+    &--lg {
+      font-family: $fuente-titulos;
+      font-size: $font-size-lg;
+      font-weight: 600;
+    }
+
+    &--base {
+      font-size: $font-size-base;
+    }
+
+    &--sm {
+      font-size: $font-size-sm;
+      color: $color-texto-secundario;
+    }
+  }
+}
+
+.controles {
+  display: flex;
+  flex-direction: column;
+  gap: $espaciado-md;
+  align-items: flex-start;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    padding: 0.7rem 1.4rem;
+    font-family: $fuente-principal;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    border-radius: $radio-borde-sm;
+    cursor: pointer;
+
+    &--primario {
+      background-color: $color-primario;
+      color: $color-texto-inverso;
+      border: 1px solid $color-primario;
+
+      &:hover {
+        background-color: $color-primario-dark;
+      }
+    }
+
+    &--secundario {
+      background-color: transparent;
+      color: $color-primario;
+      border: 1px solid $color-primario;
+
+      &:hover {
+        background-color: rgba($color-primario, 0.08);
+      }
+    }
+  }
+
+  &__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%;
+
+    @include tablet {
+      max-width: 320px;
+    }
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: 600;
+  }
+
+  &__input {
+    padding: 0.65rem 0.75rem;
+    font-family: $fuente-principal;
+    font-size: $font-size-sm;
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde-sm;
+  }
+}

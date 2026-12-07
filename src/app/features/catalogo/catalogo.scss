@@ -1,0 +1,139 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.catalogo {
+  padding: $espaciado-lg $espaciado-sm;
+
+  @include tablet {
+    padding: $espaciado-xl $espaciado-md;
+  }
+
+  &__container {
+    max-width: $bp-desktop;
+    margin: 0 auto;
+
+    @include desktop {
+      padding: 0 $espaciado-lg;
+    }
+  }
+
+  &__cabecera {
+    margin-bottom: $espaciado-lg;
+  }
+
+  &__titulo {
+    font-size: $font-size-xl;
+    color: $color-texto-principal;
+    margin-bottom: $espaciado-xs;
+
+    @include tablet {
+      font-size: $font-size-xxl;
+    }
+  }
+
+  &__subtitulo {
+    font-size: $font-size-base;
+    color: $color-texto-secundario;
+  }
+
+  &__contador {
+    font-size: $font-size-sm;
+    color: $color-texto-secundario;
+    margin-bottom: $espaciado-md;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espaciado-md;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__estado,
+  &__vacio {
+    padding: $espaciado-xl $espaciado-md;
+    text-align: center;
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde-md;
+  }
+
+  &__vacio-texto {
+    color: $color-texto-secundario;
+    margin-bottom: $espaciado-md;
+  }
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $espaciado-sm;
+  padding: $espaciado-md;
+  margin-bottom: $espaciado-md;
+  background-color: $color-superficie;
+  border: 1px solid $color-borde;
+  border-radius: $radio-borde-md;
+  box-shadow: $sombra-suave;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: end;
+  }
+
+  @include desktop {
+    grid-template-columns: 2fr 1fr 1fr auto;
+  }
+
+  &__grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: $color-texto-principal;
+  }
+
+  &__control {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-family: $fuente-principal;
+    font-size: $font-size-sm;
+    color: $color-texto-principal;
+    background-color: $color-fondo;
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde-sm;
+
+    &:hover {
+      border-color: $color-texto-secundario;
+    }
+  }
+
+  &__boton {
+    width: 100%;
+    padding: 0.65rem 1.25rem;
+    font-family: $fuente-principal;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-primario;
+    background-color: transparent;
+    border: 1px solid $color-primario;
+    border-radius: $radio-borde-sm;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: $color-primario;
+      color: $color-texto-inverso;
+    }
+  }
+}

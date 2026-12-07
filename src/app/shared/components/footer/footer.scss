@@ -1,0 +1,69 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.footer {
+  background-color: $color-secundario;
+  color: $color-texto-inverso;
+  margin-top: $espaciado-xl;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-md;
+    padding: $espaciado-lg $espaciado-sm;
+    margin: 0 auto;
+    max-width: $bp-desktop;
+
+    @include tablet {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: $espaciado-lg $espaciado-md;
+    }
+
+    @include desktop {
+      padding: $espaciado-lg;
+    }
+  }
+
+  &__title {
+    font-family: $fuente-titulos;
+    font-size: $font-size-lg;
+    font-weight: 700;
+    margin-bottom: $espaciado-xs;
+  }
+
+  &__title-accent {
+    color: $color-acento;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: rgba($color-texto-inverso, 0.75);
+  }
+
+  &__nav {
+    display: flex;
+    gap: $espaciado-md;
+  }
+
+  &__link {
+    font-size: $font-size-sm;
+    color: rgba($color-texto-inverso, 0.85);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-acento;
+    }
+  }
+
+  &__copy {
+    width: 100%;
+    padding-top: $espaciado-md;
+    border-top: 1px solid rgba($color-texto-inverso, 0.12);
+    font-size: $font-size-xs;
+    color: rgba($color-texto-inverso, 0.6);
+    text-align: center;
+  }
+}

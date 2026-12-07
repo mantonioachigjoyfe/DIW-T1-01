@@ -1,1 +1,36 @@
-<p>inicio works!</p>
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero__container">
+    <p class="hero__subtitulo">Concesionario Oficial &amp; Ocasión Certificada</p>
+    <h1 id="hero-titulo" class="hero__titulo">
+      Ingeniería y distinción en cada kilómetro
+    </h1>
+    <p class="hero__descripcion">
+      Descubre nuestra selección exclusiva de vehículos revisados bajo los más altos estándares de calidad y garantía.
+    </p>
+    <div class="hero__acciones">
+      <a routerLink="/catalogo" class="hero__boton hero__boton--primario">Explorar catálogo</a>
+      <a routerLink="/guia-estilo" class="hero__boton hero__boton--secundario">Ver guía de estilo</a>
+    </div>
+  </div>
+</section>
+
+<section class="destacados" aria-labelledby="destacados-titulo">
+  <div class="destacados__container">
+    <header class="destacados__cabecera">
+      <h2 id="destacados-titulo" class="destacados__titulo">Vehículos destacados</h2>
+      <a routerLink="/catalogo" class="destacados__enlace">Ver todo el stock &rarr;</a>
+    </header>
+
+    @if (vehiculosService.cargando()) {
+      <p class="destacados__estado">Cargando selección destacada...</p>
+    } @else if (vehiculosService.error()) {
+      <p class="destacados__estado" role="alert">{{ vehiculosService.error() }}</p>
+    } @else {
+      <div class="destacados__grid">
+        @for (coche of vehiculosService.vehiculosDestacados(); track coche.id) {
+          <app-tarjeta-vehiculo [vehiculo]="coche" />
+        }
+      </div>
+    }
+  </div>
+</section>

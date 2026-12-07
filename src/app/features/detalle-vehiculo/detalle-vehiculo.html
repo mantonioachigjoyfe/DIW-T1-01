@@ -1,1 +1,72 @@
-<p>detalle-vehiculo works!</p>
+<section class="detalle" aria-labelledby="detalle-titulo">
+  <div class="detalle__container">
+    <nav class="detalle__migas" aria-label="Volver al listado">
+      <a routerLink="/catalogo" class="detalle__volver">&larr; Volver al catálogo</a>
+    </nav>
+
+    @if (vehiculosService.cargando()) {
+      <p class="detalle__estado">Cargando ficha del vehículo...</p>
+    } @else if (vehiculo(); as coche) {
+      <article class="ficha">
+        <div class="ficha__media">
+          <img
+            [src]="coche.imagen"
+            [alt]="coche.marca + ' ' + coche.modelo"
+            class="ficha__imagen" />
+          <span class="ficha__categoria">{{ coche.categoria }}</span>
+        </div>
+
+        <div class="ficha__contenido">
+          <header class="ficha__cabecera">
+            <p class="ficha__marca">{{ coche.marca }}</p>
+            <h1 id="detalle-titulo" class="ficha__titulo">{{ coche.modelo }}</h1>
+            <p class="ficha__precio">{{ coche.precio | currency:'EUR':'symbol':'1.0-0' }}</p>
+          </header>
+
+          <p class="ficha__descripcion">{{ coche.descripcion }}</p>
+
+          <dl class="ficha__especificaciones">
+            <div class="ficha__dato">
+              <dt class="ficha__etiqueta">Año</dt>
+              <dd class="ficha__valor">{{ coche.anio }}</dd>
+            </div>
+            <div class="ficha__dato">
+              <dt class="ficha__etiqueta">Kilometraje</dt>
+              <dd class="ficha__valor">{{ coche.kilometros | number:'1.0-0' }} km</dd>
+            </div>
+            <div class="ficha__dato">
+              <dt class="ficha__etiqueta">Combustible</dt>
+              <dd class="ficha__valor">{{ coche.combustible }}</dd>
+            </div>
+            <div class="ficha__dato">
+              <dt class="ficha__etiqueta">Transmisión</dt>
+              <dd class="ficha__valor">{{ coche.transmision }}</dd>
+            </div>
+            <div class="ficha__dato">
+              <dt class="ficha__etiqueta">Potencia</dt>
+              <dd class="ficha__valor">{{ coche.potenciaCv }} CV</dd>
+            </div>
+          </dl>
+
+          <div class="ficha__acciones">
+            @if (reservaEnviada()) {
+              <p class="ficha__confirmacion" role="status">
+                Solicitud registrada. Un asesor comercial de AutoElite te contactará en breve.
+              </p>
+            } @else {
+              <button type="button" class="ficha__boton" (click)="solicitarInformacion()">
+                Solicitar prueba o información
+              </button>
+            }
+          </div>
+        </div>
+      </article>
+    } @else {
+      <div class="detalle__no-encontrado">
+        <h1 id="detalle-titulo" class="detalle__error-titulo">Vehículo no encontrado</h1>
+        <p class="detalle__error-texto">El vehículo solicitado no existe o ya no está disponible en nuestro stock.</p>
+        <a routerLink="/catalogo" class="ficha__boton">Ir al catálogo disponible</a>
+      </div>
+    }
+  </div>
+</section>

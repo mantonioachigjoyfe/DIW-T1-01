@@ -1,0 +1,72 @@
+@if (vehiculosService.vehiculoSeleccionado(); as coche) {
+  <div class="modal-backdrop" (click)="cerrar()" role="presentation">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-titulo"
+      (click)="$event.stopPropagation()">
+
+      <button
+        type="button"
+        class="modal__cerrar"
+        (click)="cerrar()"
+        aria-label="Cerrar ventana de detalle">
+        &times;
+      </button>
+
+      <div class="modal__media">
+        <img
+          [src]="coche.imagen"
+          [alt]="coche.marca + ' ' + coche.modelo"
+          class="modal__imagen" />
+        <span class="modal__categoria">{{ coche.categoria }}</span>
+      </div>
+
+      <div class="modal__contenido">
+        <header class="modal__cabecera">
+          <p class="modal__marca">{{ coche.marca }}</p>
+          <h2 id="modal-titulo" class="modal__titulo">{{ coche.modelo }}</h2>
+          <p class="modal__precio">{{ coche.precio | currency:'EUR':'symbol':'1.0-0' }}</p>
+        </header>
+
+        <p class="modal__descripcion">{{ coche.descripcion }}</p>
+
+        <dl class="modal__specs">
+          <div class="modal__dato">
+            <dt class="modal__etiqueta">Año</dt>
+            <dd class="modal__valor">{{ coche.anio }}</dd>
+          </div>
+          <div class="modal__dato">
+            <dt class="modal__etiqueta">Kilometraje</dt>
+            <dd class="modal__valor">{{ coche.kilometros | number:'1.0-0' }} km</dd>
+          </div>
+          <div class="modal__dato">
+            <dt class="modal__etiqueta">Combustible</dt>
+            <dd class="modal__valor">{{ coche.combustible }}</dd>
+          </div>
+          <div class="modal__dato">
+            <dt class="modal__etiqueta">Transmisión</dt>
+            <dd class="modal__valor">{{ coche.transmision }}</dd>
+          </div>
+          <div class="modal__dato">
+            <dt class="modal__etiqueta">Potencia</dt>
+            <dd class="modal__valor">{{ coche.potenciaCv }} CV</dd>
+          </div>
+        </dl>
+
+        <div class="modal__acciones">
+          @if (reservaEnviada()) {
+            <p class="modal__confirmacion" role="status">
+              Solicitud registrada. Un asesor de AutoElite te contactará en breve.
+            </p>
+          } @else {
+            <button type="button" class="modal__boton" (click)="solicitarInformacion()">
+              Solicitar prueba o información
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

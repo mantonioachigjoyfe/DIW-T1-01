@@ -23,12 +23,13 @@
 
     <footer class="tarjeta__pie">
       <p class="tarjeta__precio">{{ vehiculo().precio | currency:'EUR':'symbol':'1.0-0' }}</p>
-      <a
-        [routerLink]="['/vehiculo', vehiculo().id]"
+      <button
+        type="button"
         class="tarjeta__boton"
+        (click)="verDetalle()"
         [attr.aria-label]="'Ver ficha técnica de ' + vehiculo().marca + ' ' + vehiculo().modelo">
         Ver detalle
-      </a>
+      </button>
     </footer>
   </div>
 </article>

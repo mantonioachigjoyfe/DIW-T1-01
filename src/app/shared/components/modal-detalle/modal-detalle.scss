@@ -1,0 +1,188 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $espaciado-sm;
+  background-color: rgba($color-secundario, 0.72);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: $color-superficie;
+  border-radius: $radio-borde-md;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  &__cerrar {
+    position: absolute;
+    top: $espaciado-sm;
+    right: $espaciado-sm;
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $color-texto-principal;
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: $sombra-suave;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: $color-primario;
+      border-color: $color-primario;
+      color: $color-texto-inverso;
+    }
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    background-color: $color-secundario;
+
+    @include tablet {
+      height: 360px;
+    }
+  }
+
+  &__imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  &__categoria {
+    position: absolute;
+    top: $espaciado-sm;
+    left: $espaciado-sm;
+    padding: 0.3rem 0.7rem;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: $color-texto-inverso;
+    background-color: $color-secundario;
+    border-radius: $radio-borde-sm;
+  }
+
+  &__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-md;
+    padding: $espaciado-md;
+
+    @include tablet {
+      padding: $espaciado-lg;
+    }
+  }
+
+  &__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $espaciado-xs;
+  }
+
+  &__marca {
+    width: 100%;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $color-primario;
+  }
+
+  &__titulo {
+    font-size: $font-size-xl;
+    color: $color-texto-principal;
+  }
+
+  &__precio {
+    font-family: $fuente-titulos;
+    font-size: $font-size-lg;
+    font-weight: 700;
+    color: $color-primario;
+  }
+
+  &__descripcion {
+    font-size: $font-size-sm;
+    color: $color-texto-secundario;
+    line-height: 1.6;
+  }
+
+  &__specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $espaciado-xs;
+    padding: $espaciado-sm 0;
+    border-top: 1px solid $color-borde;
+    border-bottom: 1px solid $color-borde;
+
+    @include tablet{
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__dato {
+    background-color: $color-fondo;
+    padding: 0.45rem $espaciado-xs;
+    border-radius: $radio-borde-sm;
+  }
+
+  &__etiqueta {
+    font-size: $font-size-xs;
+    color: $color-texto-secundario;
+  }
+
+  &__valor {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-texto-principal;
+  }
+
+  &__boton {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    font-family: $fuente-principal;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-texto-inverso;
+    background-color: $color-primario;
+    border: none;
+    border-radius: $radio-borde-sm;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-primario-dark;
+    }
+  }
+
+  &__confirmacion {
+    padding: $espaciado-sm;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-texto-principal;
+    background-color: rgba($color-primario, 0.08);
+    border-left: 4px solid $color-primario;
+    border-radius: $radio-borde-sm;
+  }
+}

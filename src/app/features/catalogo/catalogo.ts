@@ -12,7 +12,7 @@ export class Catalogo {
   protected readonly vehiculosService = inject(VehiculosService);
 
   protected readonly combustibles = ['Todos', 'Gasolina', 'Diésel', 'Híbrido', 'Eléctrico'];
-  protected readonly categorias = ['Todas', 'Berlina', 'SUV', 'Deportivo', 'Compacto'];
+  protected readonly categorias = ['Todas', 'SUV', 'Deportivo', 'Compacto'];
 
   actualizarBusqueda(evento: Event): void {
     const valor = (evento.target as HTMLInputElement).value;

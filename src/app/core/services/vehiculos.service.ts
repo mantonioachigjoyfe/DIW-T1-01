@@ -43,6 +43,16 @@ export class VehiculosService {
     });
   });
 
+  readonly vehiculoSeleccionado = signal<Vehiculo | null>(null);
+
+  abrirDetalle(vehiculo: Vehiculo): void {
+    this.vehiculoSeleccionado.set(vehiculo);
+  }
+
+  cerrarDetalle(): void {
+    this.vehiculoSeleccionado.set(null);
+  }
+
   constructor() {
     this.cargarVehiculos();
   }

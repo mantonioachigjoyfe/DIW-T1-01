@@ -1,7 +1,7 @@
 ## Enlaces
 
 **Repositorio público (GitHub):** [https://github.com/mantonioachigjoyfe/DIW-T1-01](https://github.com/mantonioachigjoyfe/DIW-T1-01)
-**Aplicación desplegada en producción:** [https://tu-proyecto.vercel.app](https://tu-proyecto.vercel.app)
+**Aplicación desplegada en producción:** [https://diw-t1-01.vercel.app/](https://diw-t1-01.vercel.app/)
 
 ## Uso de herramientas de apoyo e inteligencia artificial
 
